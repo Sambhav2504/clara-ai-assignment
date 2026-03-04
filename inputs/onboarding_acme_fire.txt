@@ -1,0 +1,4 @@
+We are now open from 8am to 6pm.
+All emergency sprinkler calls must go directly to dispatch.
+Never create sprinkler jobs in ServiceTrade.
+If transfer fails after 60 seconds, notify dispatch.

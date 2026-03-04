@@ -1,0 +1,31 @@
+{
+    "account_id": "Acme-Fire",
+    "company_name": "",
+    "business_hours": {
+        "days": [],
+        "start": "8am",
+        "end": "6pm",
+        "timezone": ""
+    },
+    "office_address": "",
+    "services_supported": [
+        "Sprinkler Systems"
+    ],
+    "emergency_definition": [],
+    "emergency_routing_rules": [
+        "Emergency calls must be routed immediately to designated contact"
+    ],
+    "non_emergency_routing_rules": [],
+    "call_transfer_rules": {
+        "timeout_seconds": "60",
+        "retry_count": "",
+        "failure_message": ""
+    },
+    "integration_constraints": [
+        "Never create sprinkler jobs in ServiceTrade"
+    ],
+    "after_hours_flow_summary": "After hours, emergency calls are prioritized and routed to dispatch.",
+    "office_hours_flow_summary": "During office hours, calls are handled normally with routing rules applied.",
+    "questions_or_unknowns": [],
+    "notes": "Updated from onboarding (v2)"
+}

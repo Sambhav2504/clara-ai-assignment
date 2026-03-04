@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clara AI Diff Dashboard</title>
+    <style>
+        body {
+            font-family: Consolas, monospace;
+            background: #121212;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .box {
+            width: 48%;
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 8px;
+            overflow: auto;
+            max-height: 70vh;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            font-size: 13px;
+        }
+
+        .added {
+            background-color: rgba(0, 255, 0, 0.15);
+        }
+
+        .removed {
+            background-color: rgba(255, 0, 0, 0.15);
+        }
+
+        button {
+            background: #333;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Clara AI Account Diff Dashboard</h1>
+
+<div class="controls">
+    <input type="file" id="v1file">
+    <input type="file" id="v2file">
+    <button onclick="compare()">Compare</button>
+</div>
+
+<div class="container">
+    <div class="box">
+        <h2>v1 Memo</h2>
+        <pre id="v1content"></pre>
+    </div>
+    <div class="box">
+        <h2>v2 Memo</h2>
+        <pre id="v2content"></pre>
+    </div>
+</div>
+
+<script>
+let v1Data = "";
+let v2Data = "";
+
+document.getElementById("v1file").addEventListener("change", function() {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        v1Data = e.target.result;
+        document.getElementById("v1content").textContent = v1Data;
+    };
+    reader.readAsText(this.files[0]);
+});
+
+document.getElementById("v2file").addEventListener("change", function() {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        v2Data = e.target.result;
+        document.getElementById("v2content").textContent = v2Data;
+    };
+    reader.readAsText(this.files[0]);
+});
+
+function compare() {
+    const v1Lines = v1Data.split("\n");
+    const v2Lines = v2Data.split("\n");
+
+    const maxLength = Math.max(v1Lines.length, v2Lines.length);
+
+    let v1HTML = "";
+    let v2HTML = "";
+
+    for (let i = 0; i < maxLength; i++) {
+        const line1 = v1Lines[i] || "";
+        const line2 = v2Lines[i] || "";
+
+        if (line1 !== line2) {
+            v1HTML += `<div class="removed">${escapeHTML(line1)}</div>`;
+            v2HTML += `<div class="added">${escapeHTML(line2)}</div>`;
+        } else {
+            v1HTML += `<div>${escapeHTML(line1)}</div>`;
+            v2HTML += `<div>${escapeHTML(line2)}</div>`;
+        }
+    }
+
+    document.getElementById("v1content").innerHTML = v1HTML;
+    document.getElementById("v2content").innerHTML = v2HTML;
+}
+
+function escapeHTML(text) {
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
+</script>
+
+</body>
+</html>

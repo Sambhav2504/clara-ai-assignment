@@ -1,0 +1,22 @@
+{
+    "account_id": "Acme-Fire",
+    "company_name": "",
+    "business_hours": {},
+    "office_address": "",
+    "services_supported": [],
+    "emergency_definition": [],
+    "emergency_routing_rules": [],
+    "non_emergency_routing_rules": [],
+    "call_transfer_rules": {
+        "timeout_seconds": "",
+        "retry_count": "",
+        "failure_message": ""
+    },
+    "integration_constraints": [],
+    "after_hours_flow_summary": "",
+    "office_hours_flow_summary": "",
+    "questions_or_unknowns": [
+        "Business hours not clearly specified"
+    ],
+    "notes": "Generated from demo transcript (v1)"
+}
